@@ -17,7 +17,7 @@
 <p>Para checar as <a href="https://github.com/RaulH22/LyriusDesies/wiki/conditions/">conditions</a> veja a pagina correspondente.</p>
 
 <!--StartFragment--><hr data-start="95" data-end="98" class="">
-<h2 id="condition_types">⚡ Tipos de condições</h2>
+<h2 id="condition_types">🔫 Tipos de gatilhos</h2>
 
 <details>
 <summary><h3 id="time_tick">🕐 TIME_TICK</h3></summary>
