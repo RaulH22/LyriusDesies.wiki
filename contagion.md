@@ -1,62 +1,110 @@
-# =>>>>>>>>>>>>> EDITAR
+<hr>
+<h1 id="contagion">🧬 Contágio</h1>
+<p>O sistema de contágio define como doenças se espalham entre jogadores automaticamente.</p>
+<p>Você pode configurar múltiplos tipos de contágio para cada doença. Cada um tem suas próprias condições, chances e configurações.</p>
+<p>É possível configurar contágios do tipo <code>near</code> (por proximidade), <code>attack</code> (em combate) e <code>interact</code> (em interações).</p>
 
-<html>
-<body>
-<!--StartFragment--><hr data-start="63" data-end="66" class="">
-<h2 data-start="68" data-end="82" class="">🦠 Contágio</h2>
-<p data-start="84" data-end="278" class="">O sistema de <strong data-start="97" data-end="109">contágio</strong> define como uma doença pode ser transmitida entre jogadores, seja por proximidade, interação ou combate. Cada doença pode ter <strong data-start="236" data-end="266">vários métodos de contágio</strong> combinados.</p>
-<hr data-start="280" data-end="283" class="">
-<h3 data-start="285" data-end="305" class="">📦 Formato Geral</h3>
-<pre class="overflow-visible!" data-start="307" data-end="447"><div class="contain-inline-size rounded-md border-[0.5px] border-token-border-medium relative bg-token-sidebar-surface-primary"><div class="flex items-center text-token-text-secondary px-4 py-2 text-xs font-sans justify-between h-9 bg-token-sidebar-surface-primary dark:bg-token-main-surface-secondary select-none rounded-t-[5px]">yaml</div><div class="sticky top-9"><div class="absolute right-0 bottom-0 flex h-9 items-center pe-2"><div class="bg-token-sidebar-surface-primary text-token-text-secondary dark:bg-token-main-surface-secondary flex items-center rounded-sm px-2 font-sans text-xs"><span class="" data-state="closed"><button class="flex gap-1 items-center select-none px-4 py-1" aria-label="Copiar"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="icon-xs"><path fill-rule="evenodd" clip-rule="evenodd" d="M7 5C7 3.34315 8.34315 2 10 2H19C20.6569 2 22 3.34315 22 5V14C22 15.6569 20.6569 17 19 17H17V19C17 20.6569 15.6569 22 14 22H5C3.34315 22 2 20.6569 2 19V10C2 8.34315 3.34315 7 5 7H7V5ZM9 7H14C15.6569 7 17 8.34315 17 10V15H19C19.5523 15 20 14.5523 20 14V5C20 4.44772 19.5523 4 19 4H10C9.44772 4 9 4.44772 9 5V7ZM5 9C4.44772 9 4 9.44772 4 10V19C4 19.5523 4.44772 20 5 20H14C14.5523 20 15 19.5523 15 19V10C15 9.44772 14.5523 9 14 9H5Z" fill="currentColor"></path></svg>Copiar</button></span><span class="" data-state="closed"><button class="flex items-center gap-1 px-4 py-1 select-none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="icon-xs"><path d="M2.5 5.5C4.3 5.2 5.2 4 5.5 2.5C5.8 4 6.7 5.2 8.5 5.5C6.7 5.8 5.8 7 5.5 8.5C5.2 7 4.3 5.8 2.5 5.5Z" fill="currentColor" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path><path d="M5.66282 16.5231L5.18413 19.3952C5.12203 19.7678 5.09098 19.9541 5.14876 20.0888C5.19933 20.2067 5.29328 20.3007 5.41118 20.3512C5.54589 20.409 5.73218 20.378 6.10476 20.3159L8.97693 19.8372C9.72813 19.712 10.1037 19.6494 10.4542 19.521C10.7652 19.407 11.0608 19.2549 11.3343 19.068C11.6425 18.8575 11.9118 18.5882 12.4503 18.0497L20 10.5C21.3807 9.11929 21.3807 6.88071 20 5.5C18.6193 4.11929 16.3807 4.11929 15 5.5L7.45026 13.0497C6.91175 13.5882 6.6425 13.8575 6.43197 14.1657C6.24513 14.4392 6.09299 14.7348 5.97903 15.0458C5.85062 15.3963 5.78802 15.7719 5.66282 16.5231Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M14.5 7L18.5 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>Editar</button></span></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="whitespace-pre! language-yaml"><span><span><span class="hljs-attr">contagion:</span></span><span>
-  </span><span><span class="hljs-bullet">-</span></span><span> </span><span><span class="hljs-attr">type:</span></span><span> </span><span><span class="hljs-string">NEAR</span></span><span>
-    </span><span><span class="hljs-attr">range:</span></span><span> </span><span><span class="hljs-number">4</span></span><span>
-    </span><span><span class="hljs-attr">chance:</span></span><span> </span><span><span class="hljs-number">0.2</span></span><span>
+<p>Todos os modos de contágio seguem a seguinte estrutura base:</p>
 
-  </span><span><span class="hljs-bullet">-</span></span><span> </span><span><span class="hljs-attr">type:</span></span><span> </span><span><span class="hljs-string">INTERACTION</span></span><span>
-    </span><span><span class="hljs-attr">mode:</span></span><span> </span><span><span class="hljs-string">attack.infected_attacker</span></span><span>
-    </span><span><span class="hljs-attr">chance:</span></span><span> </span><span><span class="hljs-number">0.5</span></span><span>
-</span></span></code></div></div></pre>
-<hr data-start="449" data-end="452" class="">
-<h2 data-start="454" data-end="477" class="">🎯 Tipos de Contágio</h2>
-<h3 data-start="479" data-end="492" class="">👥 <code data-start="486" data-end="492">NEAR</code></h3>
-<p data-start="494" data-end="595" class="">Contágio por proximidade. Transmite a doença se o jogador estiver próximo de outro jogador infectado.</p>
-<pre class="overflow-visible!" data-start="597" data-end="647"><div class="contain-inline-size rounded-md border-[0.5px] border-token-border-medium relative bg-token-sidebar-surface-primary"><div class="flex items-center text-token-text-secondary px-4 py-2 text-xs font-sans justify-between h-9 bg-token-sidebar-surface-primary dark:bg-token-main-surface-secondary select-none rounded-t-[5px]">yaml</div><div class="sticky top-9"><div class="absolute right-0 bottom-0 flex h-9 items-center pe-2"><div class="bg-token-sidebar-surface-primary text-token-text-secondary dark:bg-token-main-surface-secondary flex items-center rounded-sm px-2 font-sans text-xs"><span class="" data-state="closed"><button class="flex gap-1 items-center select-none px-4 py-1" aria-label="Copiar"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="icon-xs"><path fill-rule="evenodd" clip-rule="evenodd" d="M7 5C7 3.34315 8.34315 2 10 2H19C20.6569 2 22 3.34315 22 5V14C22 15.6569 20.6569 17 19 17H17V19C17 20.6569 15.6569 22 14 22H5C3.34315 22 2 20.6569 2 19V10C2 8.34315 3.34315 7 5 7H7V5ZM9 7H14C15.6569 7 17 8.34315 17 10V15H19C19.5523 15 20 14.5523 20 14V5C20 4.44772 19.5523 4 19 4H10C9.44772 4 9 4.44772 9 5V7ZM5 9C4.44772 9 4 9.44772 4 10V19C4 19.5523 4.44772 20 5 20H14C14.5523 20 15 19.5523 15 19V10C15 9.44772 14.5523 9 14 9H5Z" fill="currentColor"></path></svg>Copiar</button></span><span class="" data-state="closed"><button class="flex items-center gap-1 px-4 py-1 select-none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="icon-xs"><path d="M2.5 5.5C4.3 5.2 5.2 4 5.5 2.5C5.8 4 6.7 5.2 8.5 5.5C6.7 5.8 5.8 7 5.5 8.5C5.2 7 4.3 5.8 2.5 5.5Z" fill="currentColor" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path><path d="M5.66282 16.5231L5.18413 19.3952C5.12203 19.7678 5.09098 19.9541 5.14876 20.0888C5.19933 20.2067 5.29328 20.3007 5.41118 20.3512C5.54589 20.409 5.73218 20.378 6.10476 20.3159L8.97693 19.8372C9.72813 19.712 10.1037 19.6494 10.4542 19.521C10.7652 19.407 11.0608 19.2549 11.3343 19.068C11.6425 18.8575 11.9118 18.5882 12.4503 18.0497L20 10.5C21.3807 9.11929 21.3807 6.88071 20 5.5C18.6193 4.11929 16.3807 4.11929 15 5.5L7.45026 13.0497C6.91175 13.5882 6.6425 13.8575 6.43197 14.1657C6.24513 14.4392 6.09299 14.7348 5.97903 15.0458C5.85062 15.3963 5.78802 15.7719 5.66282 16.5231Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M14.5 7L18.5 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>Editar</button></span></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="whitespace-pre! language-yaml"><span><span><span class="hljs-bullet">-</span></span><span> </span><span><span class="hljs-attr">type:</span></span><span> </span><span><span class="hljs-string">NEAR</span></span><span>
-  </span><span><span class="hljs-attr">range:</span></span><span> </span><span><span class="hljs-number">5</span></span><span>
-  </span><span><span class="hljs-attr">chance:</span></span><span> </span><span><span class="hljs-number">0.15</span></span><span>
-</span></span></code></div></div></pre>
-<div class="overflow-x-auto contain-inline-size">
-Campo | Descrição
--- | --
-range | Distância máxima para considerar contágio
-chance | Chance de contágio por segundo (de 0 a 1)
+<pre><code>contagion:
+  &lt;tipo&gt;:
+    &lt;subtipo&gt;:
+      base_disease: "&lt;id_da_doenca&gt;"
+      enabled: &lt;true/false&gt;
+      chance: &lt;0-100&gt;
+      radius: &lt;raio&gt;            # Apenas para tipo NEAR
+      check_seconds: &lt;segundos&gt; # Apenas para tipo NEAR
+      conditions:
+        &lt;grupo&gt;:
+          &lt;nome_da_condicao&gt;:
+            type: &lt;TIPO_CONDICAO&gt;
+            value: "&lt;valores&gt;"
+</code></pre>
 
-</div>
-<hr data-start="1479" data-end="1482" class="">
-<h2 data-start="1484" data-end="1515" class="">🔁 Combinando Vários Métodos</h2>
-<p data-start="1517" data-end="1589" class="">Você pode adicionar múltiplos métodos de contágio para uma mesma doença:</p>
-<pre class="overflow-visible!" data-start="1591" data-end="1731"><div class="contain-inline-size rounded-md border-[0.5px] border-token-border-medium relative bg-token-sidebar-surface-primary"><div class="flex items-center text-token-text-secondary px-4 py-2 text-xs font-sans justify-between h-9 bg-token-sidebar-surface-primary dark:bg-token-main-surface-secondary select-none rounded-t-[5px]">yaml</div><div class="sticky top-9"><div class="absolute right-0 bottom-0 flex h-9 items-center pe-2"><div class="bg-token-sidebar-surface-primary text-token-text-secondary dark:bg-token-main-surface-secondary flex items-center rounded-sm px-2 font-sans text-xs"><span class="" data-state="closed"><button class="flex gap-1 items-center select-none px-4 py-1" aria-label="Copiar"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="icon-xs"><path fill-rule="evenodd" clip-rule="evenodd" d="M7 5C7 3.34315 8.34315 2 10 2H19C20.6569 2 22 3.34315 22 5V14C22 15.6569 20.6569 17 19 17H17V19C17 20.6569 15.6569 22 14 22H5C3.34315 22 2 20.6569 2 19V10C2 8.34315 3.34315 7 5 7H7V5ZM9 7H14C15.6569 7 17 8.34315 17 10V15H19C19.5523 15 20 14.5523 20 14V5C20 4.44772 19.5523 4 19 4H10C9.44772 4 9 4.44772 9 5V7ZM5 9C4.44772 9 4 9.44772 4 10V19C4 19.5523 4.44772 20 5 20H14C14.5523 20 15 19.5523 15 19V10C15 9.44772 14.5523 9 14 9H5Z" fill="currentColor"></path></svg>Copiar</button></span><span class="" data-state="closed"><button class="flex items-center gap-1 px-4 py-1 select-none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="icon-xs"><path d="M2.5 5.5C4.3 5.2 5.2 4 5.5 2.5C5.8 4 6.7 5.2 8.5 5.5C6.7 5.8 5.8 7 5.5 8.5C5.2 7 4.3 5.8 2.5 5.5Z" fill="currentColor" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path><path d="M5.66282 16.5231L5.18413 19.3952C5.12203 19.7678 5.09098 19.9541 5.14876 20.0888C5.19933 20.2067 5.29328 20.3007 5.41118 20.3512C5.54589 20.409 5.73218 20.378 6.10476 20.3159L8.97693 19.8372C9.72813 19.712 10.1037 19.6494 10.4542 19.521C10.7652 19.407 11.0608 19.2549 11.3343 19.068C11.6425 18.8575 11.9118 18.5882 12.4503 18.0497L20 10.5C21.3807 9.11929 21.3807 6.88071 20 5.5C18.6193 4.11929 16.3807 4.11929 15 5.5L7.45026 13.0497C6.91175 13.5882 6.6425 13.8575 6.43197 14.1657C6.24513 14.4392 6.09299 14.7348 5.97903 15.0458C5.85062 15.3963 5.78802 15.7719 5.66282 16.5231Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M14.5 7L18.5 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>Editar</button></span></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="whitespace-pre! language-yaml"><span><span><span class="hljs-attr">contagion:</span></span><span>
-  </span><span><span class="hljs-bullet">-</span></span><span> </span><span><span class="hljs-attr">type:</span></span><span> </span><span><span class="hljs-string">NEAR</span></span><span>
-    </span><span><span class="hljs-attr">range:</span></span><span> </span><span><span class="hljs-number">3</span></span><span>
-    </span><span><span class="hljs-attr">chance:</span></span><span> </span><span><span class="hljs-number">0.1</span></span><span>
+<p>Para ver a lista de <a href="https://github.com/RaulH22/LyriusDesies/wiki/conditions/">conditions</a> disponíveis, acesse a documentação correspondente.</p>
 
-  </span><span><span class="hljs-bullet">-</span></span><span> </span><span><span class="hljs-attr">type:</span></span><span> </span><span><span class="hljs-string">INTERACTION</span></span><span>
-    </span><span><span class="hljs-attr">mode:</span></span><span> </span><span><span class="hljs-string">interact.infected_target</span></span><span>
-    </span><span><span class="hljs-attr">chance:</span></span><span> </span><span><span class="hljs-number">0.4</span></span><span>
-</span></span></code></div></div></pre>
-<hr data-start="1733" data-end="1736" class="">
-<h2 data-start="1738" data-end="1756" class="">✅ Considerações</h2>
-<ul data-start="1758" data-end="1952">
-<li data-start="1758" data-end="1801" class="">
-<p data-start="1760" data-end="1801" class="">O contágio só ocorre entre <strong data-start="1787" data-end="1800">jogadores</strong>.</p>
-</li>
-<li data-start="1802" data-end="1881" class="">
-<p data-start="1804" data-end="1881" class="">A chance é avaliada <strong data-start="1824" data-end="1838">por evento</strong> ou <strong data-start="1842" data-end="1860">a cada segundo</strong>, dependendo do tipo.</p>
-</li>
-<li data-start="1882" data-end="1952" class="">
-<p data-start="1884" data-end="1952" class="">Doenças só são transmitidas se o jogador receptor <strong data-start="1934" data-end="1951">não for imune</strong>.</p>
-</li>
+<hr>
+<h2 id="contagion_types">🦠 Tipos de Contágio</h2>
+
+<details>
+<summary><h3 id="contagion_near">📡 NEAR</h3></summary>
+<p><b>Descrição:</b> Contamina jogadores próximos de alguém infectado após um tempo e sob certas condições.</p>
+<p>Usa verificação a cada <code>check_seconds</code> e tenta infectar qualquer jogador dentro do <code>radius</code> configurado.</p>
+<p>É necessário que <code>enabled</code> esteja como <code>true</code>, e as <code>conditions</code> sejam cumpridas (se existirem).</p>
+
+<h4>📚 Exemplo</h4>
+<pre><code>contagion:
+  near:
+    base_disease: "flu"
+    enabled: true
+    chance: 15.0
+    radius: 3.0
+    check_seconds: 5
+    conditions:
+      base:
+        tempo_exposto:
+          type: DISEASE
+          value: "disease=flu;time>10s"</code></pre>
+</details>
+
+<details>
+<summary><h3 id="contagion_attack">🗡️ ATTACK</h3></summary>
+<p><b>Descrição:</b> Permite contágio durante combates, dependendo de quem está infectado.</p>
+<ul>
+  <li><code>infected_attacker</code>: o atacante está infectado e tenta infectar o alvo.</li>
+  <li><code>infected_victim</code>: a vítima está infectada e tenta infectar o atacante.</li>
 </ul>
-<hr data-start="1954" data-end="1957" class="">
-<p data-start="1959" data-end="2035" class=""></p><!--EndFragment-->
-</body>
-</html>
+
+<h4>📚 Exemplo</h4>
+<pre><code>contagion:
+  attack:
+    infected_attacker:
+      base_disease: "flu"
+      enabled: true
+      chance: 10.0
+      conditions:
+        base:
+          tempo_exposto:
+            type: DISEASE
+            value: "disease=flu;time>10s"
+    infected_victim:
+      base_disease: "flu"
+      enabled: true
+      chance: 8.0
+      conditions:
+        base:
+          tempo_exposto:
+            type: DISEASE
+            value: "disease=flu;time>10s"</code></pre>
+</details>
+
+<details>
+<summary><h3 id="contagion_interact">🤝 INTERACT</h3></summary>
+<p><b>Descrição:</b> Permite contágio ao interagir com outros jogadores, como clicar neles com o botão direito.</p>
+<ul>
+  <li><code>infected_clicker</code>: o jogador que clicou está infectado e tenta infectar o alvo.</li>
+  <li><code>infected_target</code>: o jogador clicado está infectado e tenta infectar quem clicou nele.</li>
+</ul>
+
+<h4>📚 Exemplo</h4>
+<pre><code>contagion:
+  interact:
+    infected_clicker:
+      base_disease: "flu"
+      enabled: true
+      chance: 6.0
+      conditions:
+        base:
+          tempo_exposto:
+            type: DISEASE
+            value: "disease=flu;time>10s"
+    infected_target:
+      base_disease: "flu"
+      enabled: true
+      chance: 4.0
+      conditions:
+        base:
+          tempo_exposto:
+            type: DISEASE
+            value: "disease=flu;time>10s"</code></pre>
+</details>
