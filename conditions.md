@@ -163,6 +163,7 @@
 
 <details>
 <summary><h3 id="time">⏳ TIME</h3></summary>
+<p>⚠️ Essa condição só deve ser usada no TRIGGER de tipo TIME_TICK</p>
 <p><b>Descrição:</b> Verifica os parâmetros continuamente por um número de segundos definido no início.</p>
 <p><b>Parâmetros:</b> Iguais ao tipo PLAYER, mas começam com o tempo de checagem em segundos.</p>
 <pre><code>time_condition:
