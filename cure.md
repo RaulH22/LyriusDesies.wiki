@@ -1,4 +1,4 @@
-
+# =>>>>>>>>>>>>> EDITAR
 🔒 Imunidades & Curas
 O sistema permite definir quem é imune a uma doença e como ela pode ser curada, com base em condições personalizadas.
 
