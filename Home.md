@@ -1,6 +1,7 @@
 <html>
 <body>
-<!--StartFragment--><h1 data-start="200" data-end="269" class="">🦠 LyriusDiseases - Plugin de Doenças Personalizadas para Minecraft</h1>
+<!--StartFragment--><hr data-start="195" data-end="198" class="">
+<h1 data-start="200" data-end="269" class="">🦠 LyriusDiseases - Plugin de Doenças Personalizadas para Minecraft</h1>
 <p data-start="271" data-end="523" class=""><strong data-start="271" data-end="289">LyriusDiseases</strong> é um plugin poderoso e altamente configurável para servidores Minecraft (Spigot/Paper 1.20.1+) que permite a criação de <strong data-start="410" data-end="436">doenças personalizadas</strong>, com suporte a efeitos customizados, gatilhos, condições, cura, contágio e muito mais.</p>
 <h2 data-start="525" data-end="549" class="">✨ Principais Recursos</h2>
 <ul data-start="551" data-end="1199">
@@ -36,10 +37,27 @@
 </li>
 </ul>
 <hr data-start="1201" data-end="1204" class="">
+<h2 data-start="1206" data-end="1229" class="">🗂 Estrutura da Wiki</h2>
+<div class="overflow-x-auto contain-inline-size">
+Página | Descrição
+-- | --
+📦 Instalação | Como instalar e configurar o plugin
+🦠 Criando uma Doença | Guia completo para definir uma doença
+⚡ Gatilhos | Como e quando as doenças são ativadas
+🧬 Condições | Todas as condições disponíveis
+💥 Efeitos | Tipos de efeitos disponíveis (dano, poção, partícula etc)
+🤝 Contágio | Configuração de contágio por interação ou proximidade
+💉 Cura | Como configurar itens que curam doenças
+🛡 Imunidade | Controle de imunidade por permissão ou item
+🔧 Configuração Global | Arquivo config.yml e placeholders
+📚 Referência Técnica | Classes e utilitários disponíveis para desenvolvedores
+
+</div>
+<hr data-start="2086" data-end="2089" class="">
 <h2 data-start="2091" data-end="2119" class="">💬 Suporte &amp; Contribuição</h2>
 <ul data-start="2121" data-end="2285">
 <li data-start="2121" data-end="2213" class="">
-<p data-start="2123" data-end="2213" class="">Reporte bugs ou peça features <a data-start="2153" data-end="2213" rel="noopener" target="_new" class="" href="https://github.com/RaulH22/LyriusDesies/issues">na aba Issues</a></p>
+<p data-start="2123" data-end="2213" class="">Reporte bugs ou peça features <a data-start="2153" data-end="2213" rel="noopener" target="_new" class="" href="https://github.com/seu-user/seu-repo/issues">na aba Issues</a></p>
 </li>
 <li data-start="2214" data-end="2285" class="">
 <p data-start="2216" data-end="2285" class="">Contribuições são bem-vindas! Veja como ajudar <a data-start="2263" data-end="2285" class="cursor-pointer" rel="noopener">aqui</a></p>
@@ -58,6 +76,7 @@
 <p data-start="2366" data-end="2425" class="">Permissão para usar bibliotecas externas (como <code data-start="2413" data-end="2424">NBTEditor</code>)</p>
 </li>
 </ul>
-<!--EndFragment-->
+<hr data-start="2427" data-end="2430" class="">
+<p data-start="2432" data-end="2579" class=""></p><!--EndFragment-->
 </body>
-</html>
+</html>o NBTEditor)
