@@ -173,30 +173,122 @@
 
 <details>
 <summary><h3 id="damage">🗡️ DAMAGE</h3></summary>
-<p><b>Descrição:</b> <i>FAZER</i></p>
-<p><b>Parâmetros:</b> <i>FAZER</i></p>
+
+<p><b>Descrição:</b> Verifica se o jogador recebeu dano com determinadas características, como tipo de entidade atacante, valor do dano, causa, arma usada e mais.</p>
+
+<p><b>Parâmetros disponíveis:</b></p>
+
+<ul>
+  <li><b>⚠️ cause</b>: Tipo de dano. Deve ser um valor do enum <code>DamageCause</code> (ex: <code>FIRE</code>, <code>ENTITY_ATTACK</code>, <code>MAGIC</code>).<br>
+    <code>value: cause=FIRE</code>
+  </li>
+  <li><b>📉 damage</b>: Valor do dano bruto (antes de armadura e resistência). Suporta operadores (<code>&gt;=</code>, <code>&lt;</code>, <code>!=</code>, etc).<br>
+    <code>value: damage>=4</code>
+  </li>
+  <li><b>💥 final_damage</b>: Valor final do dano após defesas.<br>
+    <code>value: final_damage<2</code>
+  </li>
+  <li><b>👤 damager</b>: Tipo da entidade que causou o dano (ex: <code>PLAYER</code>, <code>ZOMBIE</code>).<br>
+    <code>value: damager=PLAYER</code>
+  </li>
+  <li><b>🧟 type</b>: Tipo de entidade que recebeu o dano. Útil para configurar condições de dano que afetam outros mobs além do jogador.<br>
+    <code>value: type=PLAYER</code>
+  </li>
+  <li><b>🏷️ name</b>: Nome da entidade atacante. Pode ser útil para identificar entidades com nomes personalizados.<br>
+    <code>value: name=WitherBoss</code>
+  </li>
+  <li><b>🧪 chance</b>: Chance de a condição ser verdadeira, mesmo que todos os parâmetros coincidam (valor entre 0.0 e 1.0).<br>
+    <code>value: chance=0.25</code>
+  </li>
+  <li><b>🗝️ keys</b>: Lista de <code>NamespacedKey</code> exigidas na entidade atacante, no formato <code>(key1,key2,...)</code>.<br>
+    <code>value: keys=(myplugin:infected,myplugin:marked)</code>
+  </li>
+  <li><b>🛡️ weapon</b>: Arma usada pelo atacante. Pode conter NBT opcional.<br>
+    <code>value: weapon=IRON_SWORD{display:{Name:'"§fEspada de Prata"'}};</code>
+  </li>
+  <li><b>📂 weapon_category</b>: Categoria de item usada como arma, definida em <code>config.yml</code> no campo <code>Placeholders.items</code>.<br>
+    <code>value: weapon_category=swords</code>
+  </li>
+</ul>
+
+<h4>📚 Exemplo completo</h4>
 <pre><code>damage_condition:
-    type: DAMAGE
-    value: *FAZER
+  type: DAMAGE
+  value: "cause=FIRE;damage>=5;final_damage<3;damager=ZOMBIE;type=PLAYER;name=Infected;chance=0.5;keys=(myplugin:infected);weapon_category=swords;weapon=IRON_SWORD{display:{Name:'\"§fEspada de Prata\"'}};"
 </code></pre>
 </details>
 
 <details>
 <summary><h3 id="disease">🦠 DISEASE</h3></summary>
-<p><b>Descrição:</b> <i>FAZER</i></p>
-<p><b>Parâmetros:</b> <i>FAZER</i></p>
+
+<p><b>Descrição:</b> Verifica se o jogador possui uma doença específica (ou grupo de doenças), com determinado nível e tempo de infecção. Pode ser usado para condicionar efeitos ou contágios com base no histórico atual de infecções do jogador.</p>
+
+<p><b>Parâmetros disponíveis:</b></p>
+
+<ul>
+  <li><b>🔤 Strings:</b> Correspondência com ID da doença ou grupo, aceitando regex.</li>
+  <li><b>📏 Numéricos:</b> Comparações com nível da doença ou tempo de infecção.</li>
+</ul>
+
+<hr>
+
+<h4>🔤 Parâmetros String</h4>
+<ul>
+  <li><b>disease</b>: ID da doença que o jogador deve ter. Suporta regex.<br>
+    <code>value: disease~flu_.*</code>
+  </li>
+  <li><b>group</b>: Grupo da doença (definido no YAML de cada doença). Suporta regex.<br>
+    <code>value: group=undead</code>
+  </li>
+</ul>
+
+<h4>📏 Parâmetros Numéricos</h4>
+<ul>
+  <li><b>level</b>: Nível da doença no jogador.<br>
+    <code>value: level>=2</code>
+  </li>
+  <li><b>time</b>: Tempo desde o início da infecção. Aceita segundos (s), minutos (m), horas (h) ou dias (d).<br>
+    <code>value: time>=5m</code>
+  </li>
+</ul>
+
+<h4>📚 Exemplo completo</h4>
 <pre><code>disease_condition:
-    type: DISEASE
-    value: *FAZER
+  type: DISEASE
+  value: "disease~flu_.*;group=undead;level>=2;time>=5m"
 </code></pre>
 </details>
 
 <details>
 <summary><h3 id="placeholder">✏️ PLACEHOLDER</h3></summary>
-<p><b>Descrição:</b> <i>FAZER</i></p>
-<p><b>Parâmetros:</b> <i>FAZER</i></p>
+
+<p><b>Descrição:</b> Verifica o valor de um <code>placeholder</code> da PlaceholderAPI para o jogador e compara com um valor esperado. Pode ser usado para condicionar efeitos com base em dados dinâmicos como mana, raça, clima, tempo, região, etc.</p>
+
+<p><b>Parâmetros disponíveis:</b></p>
+
+<ul>
+  <li>🧩 <b>placeholder</b>: String com o nome do placeholder (ex: <code>%mana_current%</code>).</li>
+  <li>⚖️ <b>operador</b>: Qualquer operador compatível com <code>NumberMatcher</code> ou <code>StringMatcher</code> (ex: <code>=</code>, <code>!=</code>, <code>~</code>, <code>in(...)</code>, <code>>=</code>, etc).</li>
+  <li>🔤 <b>valor</b>: Valor a ser comparado com o resultado do placeholder. Pode ser numérico ou texto.</li>
+</ul>
+
+<p><b>Formato:</b></p>
+<p><code>[placeholder][operador][valor]</code></p>
+
+<h4>📚 Exemplos</h4>
 <pre><code>placeholder_condition:
-    type: PLACEHOLDER
-    value: *FAZER
+  type: PLACEHOLDER
+  value: "%mana_current%>=50"
+</code></pre>
+
+<pre><code>placeholder_condition:
+  type: PLACEHOLDER
+  value: "%race_player%=orc"
+</code></pre>
+
+<pre><code>placeholder_condition:
+  type: PLACEHOLDER
+  value: "%worldguard_region_name%~infected_zone_.*"
 </code></pre>
 </details>
+
