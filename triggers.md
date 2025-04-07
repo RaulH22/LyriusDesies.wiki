@@ -1,5 +1,5 @@
 <hr>
-<h2 id="triggers">⚙️ Gatilhos</h2>
+<h1 id="triggers">🔫 Gatilhos</h1>
 <p>Os gatilhos determinam quando uma doença será contraída. Cada gatilho pode conter grupos de <a href="https://github.com/RaulH22/LyriusDesies/wiki/conditions/">conditions</a> diferentes.</p>
 <p>Cada gatilho tem parâmetros específicos e algumas condições específicas, cheque abaixo.</p>
 <p>Uma doença pode ter mais de um gatilho.</p>
