@@ -1,5 +1,5 @@
 <hr>
-<h1 id="effects">💥 Effeitos</h1>
+<h1 id="effects">💀 Effeitos</h1>
 <p>Os efeitos são o que a doença faz com o jogador.</p>
 <p>Cada efeitos tem parâmetros específicos, cheque abaixo.</p>
 <p>Uma doença pode ter mais de um efeito.</p>
