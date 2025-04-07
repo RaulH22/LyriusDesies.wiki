@@ -36,23 +36,6 @@
 </li>
 </ul>
 <hr data-start="1201" data-end="1204" class="">
-<h2 data-start="1206" data-end="1229" class="">🗂 Estrutura da Wiki</h2>
-<div class="overflow-x-auto contain-inline-size">
-Página | Descrição
--- | --
-📦 Instalação | Como instalar e configurar o plugin
-🦠 Criando uma Doença | Guia completo para definir uma doença
-⚡ Gatilhos | Como e quando as doenças são ativadas
-🧬 Condições | Todas as condições disponíveis
-💥 Efeitos | Tipos de efeitos disponíveis (dano, poção, partícula etc)
-🤝 Contágio | Configuração de contágio por interação ou proximidade
-💉 Cura | Como configurar itens que curam doenças
-🛡 Imunidade | Controle de imunidade por permissão ou item
-🔧 Configuração Global | Arquivo config.yml e placeholders
-📚 Referência Técnica | Classes e utilitários disponíveis para desenvolvedores
-
-</div>
-<hr data-start="2086" data-end="2089" class="">
 <h2 data-start="2091" data-end="2119" class="">💬 Suporte &amp; Contribuição</h2>
 <ul data-start="2121" data-end="2285">
 <li data-start="2121" data-end="2213" class="">
@@ -77,50 +60,4 @@ Página | Descrição
 </ul>
 <!--EndFragment-->
 </body>
-</html>🦠 LyriusDiseases - Plugin de Doenças Personalizadas para Minecraft
-LyriusDiseases é um plugin poderoso e altamente configurável para servidores Minecraft (Spigot/Paper 1.20.1+) que permite a criação de doenças personalizadas, com suporte a efeitos customizados, gatilhos, condições, cura, contágio e muito mais.
-
-✨ Principais Recursos
-✅ Sistema completo de doenças com arquivos YAML separados
-
-🔁 Efeitos recorrentes: poções, dano, partículas, modificadores de atributos...
-
-⚙️ Condições configuráveis com lógica AND / OR
-
-🎯 Gatilhos customizáveis: tempo, dano, contágio e mais
-
-🧪 Contágio por interação e proximidade, com chances configuráveis
-
-💊 Cura via itens específicos
-
-⛔ Imunidade configurável com permissões, condições ou itens
-
-🎨 Sistema de partículas avançado com posição, direção, intervalo e rotação
-
-🔧 Parser avançado para materiais, itens com NBT e placeholders
-
-🧩 Categorias de itens customizadas via config
-
-🗂 Estrutura da Wiki
-Página	Descrição
-📦 Instalação	Como instalar e configurar o plugin
-🦠 Criando uma Doença	Guia completo para definir uma doença
-⚡ Gatilhos	Como e quando as doenças são ativadas
-🧬 Condições	Todas as condições disponíveis
-💥 Efeitos	Tipos de efeitos disponíveis (dano, poção, partícula etc)
-🤝 Contágio	Configuração de contágio por interação ou proximidade
-💉 Cura	Como configurar itens que curam doenças
-🛡 Imunidade	Controle de imunidade por permissão ou item
-🔧 Configuração Global	Arquivo config.yml e placeholders
-📚 Referência Técnica	Classes e utilitários disponíveis para desenvolvedores
-💬 Suporte & Contribuição
-Reporte bugs ou peça features [na aba Issues](https://github.com/RaulH22/LyriusDesies/issues)
-
-Contribuições são bem-vindas! Veja como ajudar aqui
-
-📌 Requisitos
-Servidor Paper ou Spigot 1.20.1+
-
-Java 17+
-
-Permissão para usar bibliotecas externas (como NBTEditor)
+</html>
