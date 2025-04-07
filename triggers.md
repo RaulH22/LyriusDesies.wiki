@@ -23,8 +23,7 @@
 <summary><h3 id="time_tick">🕐 TIME_TICK</h3></summary>
 <p>⚠️ É necessario ter a condição de tipo TIME</p>
 <p>⚠️ Chance deve ser sempre 100 para que não fique resetando o tempo</p>
-<p><b>Descrição:</b> Verifica o jogador a cada periodo de tempo.</p>
-<p><b>Descrição:</b> Se ele cumprir as condições por esse periodo ele é contaminado!</p>
+<p><b>Descrição:</b> Verifica o jogador a cada periodo de tempo. Se ele cumprir as condições por esse periodo ele é contaminado!</p>
 <h4>📚 Exemplo</h4>
     <pre><code>triggers:
     TIME_TICK:
