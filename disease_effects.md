@@ -1,63 +1,143 @@
-# =>>>>>>>>>>>>> EDITAR
-<html>
-<body>
-<!--StartFragment--><hr data-start="82" data-end="85" class="">
-<h2 data-start="87" data-end="110" class="">📊 Efeitos de Doença</h2>
-<p data-start="112" data-end="313" class="">Os <strong data-start="115" data-end="126">efeitos</strong> definem as consequências de uma doença enquanto ela estiver ativa no jogador. Eles são totalmente configuráveis e podem ser aplicados com diferentes comportamentos, durações e condições.</p>
-<hr data-start="315" data-end="318" class="">
-<h3 data-start="320" data-end="340" class="">📦 Formato Geral</h3>
-<pre class="overflow-visible!" data-start="342" data-end="469"><div class="contain-inline-size rounded-md border-[0.5px] border-token-border-medium relative bg-token-sidebar-surface-primary"><div class="flex items-center text-token-text-secondary px-4 py-2 text-xs font-sans justify-between h-9 bg-token-sidebar-surface-primary dark:bg-token-main-surface-secondary select-none rounded-t-[5px]">yaml</div><div class="sticky top-9"><div class="absolute right-0 bottom-0 flex h-9 items-center pe-2"><div class="bg-token-sidebar-surface-primary text-token-text-secondary dark:bg-token-main-surface-secondary flex items-center rounded-sm px-2 font-sans text-xs"><span class="" data-state="closed"><button class="flex gap-1 items-center select-none px-4 py-1" aria-label="Copiar"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="icon-xs"><path fill-rule="evenodd" clip-rule="evenodd" d="M7 5C7 3.34315 8.34315 2 10 2H19C20.6569 2 22 3.34315 22 5V14C22 15.6569 20.6569 17 19 17H17V19C17 20.6569 15.6569 22 14 22H5C3.34315 22 2 20.6569 2 19V10C2 8.34315 3.34315 7 5 7H7V5ZM9 7H14C15.6569 7 17 8.34315 17 10V15H19C19.5523 15 20 14.5523 20 14V5C20 4.44772 19.5523 4 19 4H10C9.44772 4 9 4.44772 9 5V7ZM5 9C4.44772 9 4 9.44772 4 10V19C4 19.5523 4.44772 20 5 20H14C14.5523 20 15 19.5523 15 19V10C15 9.44772 14.5523 9 14 9H5Z" fill="currentColor"></path></svg>Copiar</button></span><span class="" data-state="closed"><button class="flex items-center gap-1 px-4 py-1 select-none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="icon-xs"><path d="M2.5 5.5C4.3 5.2 5.2 4 5.5 2.5C5.8 4 6.7 5.2 8.5 5.5C6.7 5.8 5.8 7 5.5 8.5C5.2 7 4.3 5.8 2.5 5.5Z" fill="currentColor" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path><path d="M5.66282 16.5231L5.18413 19.3952C5.12203 19.7678 5.09098 19.9541 5.14876 20.0888C5.19933 20.2067 5.29328 20.3007 5.41118 20.3512C5.54589 20.409 5.73218 20.378 6.10476 20.3159L8.97693 19.8372C9.72813 19.712 10.1037 19.6494 10.4542 19.521C10.7652 19.407 11.0608 19.2549 11.3343 19.068C11.6425 18.8575 11.9118 18.5882 12.4503 18.0497L20 10.5C21.3807 9.11929 21.3807 6.88071 20 5.5C18.6193 4.11929 16.3807 4.11929 15 5.5L7.45026 13.0497C6.91175 13.5882 6.6425 13.8575 6.43197 14.1657C6.24513 14.4392 6.09299 14.7348 5.97903 15.0458C5.85062 15.3963 5.78802 15.7719 5.66282 16.5231Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M14.5 7L18.5 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>Editar</button></span></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="whitespace-pre! language-yaml"><span><span><span class="hljs-attr">effects:</span></span><span>
-  </span><span><span class="hljs-attr">efeito_id:</span></span><span>
-    </span><span><span class="hljs-attr">type:</span></span><span> </span><span><span class="hljs-string">POTION_EFFECT</span></span><span>
-    </span><span><span class="hljs-attr">value:</span></span><span> </span><span><span class="hljs-string">effect=SLOW;amplifier=1</span></span><span>
-    </span><span><span class="hljs-attr">duration:</span></span><span> </span><span><span class="hljs-number">120</span></span><span>
-    </span><span><span class="hljs-attr">interval:</span></span><span> </span><span><span class="hljs-number">20</span></span><span>
-</span></span></code></div></div></pre>
-<hr data-start="471" data-end="474" class="">
-<h2 data-start="476" data-end="495" class="">🎯 Campos Comuns</h2>
-<div class="overflow-x-auto contain-inline-size">
-Campo | Tipo | Descrição
--- | -- | --
-type | string | Tipo do efeito. Ex: POTION_EFFECT, DAMAGE, PARTICLE, etc.
-value | string | Parâmetros do efeito, no formato chave=valor;....
-duration | inteiro | Tempo total de duração do efeito (em segundos).
-interval | inteiro | Intervalo de aplicação em ticks (1 segundo = 20 ticks).
+<hr>
+<h2 id="effects">💥 Effeitos</h2>
+<p>Os efeitos são o que a doença faz com o jogador.</p>
+<p>Cada efeitos tem parâmetros específicos, cheque abaixo.</p>
+<p>Uma doença pode ter mais de um efeito.</p>
 
-</div>
-<hr data-start="3212" data-end="3215" class="">
-<h2 data-start="3217" data-end="3242" class="">⏱ Intervalos e Duração</h2>
-<ul data-start="3244" data-end="3443">
-<li data-start="3244" data-end="3312" class="">
-<p data-start="3246" data-end="3312" class="">O campo <code data-start="3254" data-end="3264">duration</code> define quanto tempo o efeito dura <strong data-start="3299" data-end="3311">no total</strong>.</p>
-</li>
-<li data-start="3313" data-end="3379" class="">
-<p data-start="3315" data-end="3379" class="">O campo <code data-start="3323" data-end="3333">interval</code> define <strong data-start="3341" data-end="3363">com que frequência</strong> ele é aplicado.</p>
-</li>
-<li data-start="3380" data-end="3443" class="">
-<p data-start="3382" data-end="3443" class="">Se <code data-start="3385" data-end="3395">interval</code> for omitido, o efeito é aplicado uma única vez.</p>
-</li>
+<!--StartFragment--><hr data-start="95" data-end="98" class="">
+<h2 id="sintaxe">📌 Sintaxe Geral</h2>
+<p>Padrão do efeito:</p>
+<pre><code>effects:
+    &lt;ID_DO_EFEITO&gt;:
+      type: &lt;EFFECT_TYPE&gt;
+      value: &lt;PARAMETROS&gt;
+</code></pre>
+
+<!--StartFragment--><hr data-start="95" data-end="98" class="">
+<h2 id="condition_types">🔫 Tipos de gatilhos</h2>
+
+<details>
+<summary><h3 id="potion_effect">🧪 POTION_EFFECT</h3></summary>
+<p><b>Descrição:</b> Da effeito de poção ao jogador por 5 segundos sempre que ele tiver com a doença!</p>
+<p><b>Parametros:</b> <code>&lt;PotionEffect&gt; &lt;LEVEL&gt; &lt;boolean_particles&gt; &lt;boolean_icon&gt;</code><p>
+<h4>📚 Exemplo</h4>
+<pre><code>effects:
+    lentidao:
+      type: POTION_EFFECT
+      value: SLOW 1 true true</code></pre>
+  </li>
 </ul>
-<hr data-start="3445" data-end="3448" class="">
-<h2 data-start="3450" data-end="3472" class="">🎛 Exemplo Completo</h2>
-<pre class="overflow-visible!" data-start="3474" data-end="3816"><div class="contain-inline-size rounded-md border-[0.5px] border-token-border-medium relative bg-token-sidebar-surface-primary"><div class="flex items-center text-token-text-secondary px-4 py-2 text-xs font-sans justify-between h-9 bg-token-sidebar-surface-primary dark:bg-token-main-surface-secondary select-none rounded-t-[5px]">yaml</div><div class="sticky top-9"><div class="absolute right-0 bottom-0 flex h-9 items-center pe-2"><div class="bg-token-sidebar-surface-primary text-token-text-secondary dark:bg-token-main-surface-secondary flex items-center rounded-sm px-2 font-sans text-xs"><span class="" data-state="closed"><button class="flex gap-1 items-center select-none px-4 py-1" aria-label="Copiar"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="icon-xs"><path fill-rule="evenodd" clip-rule="evenodd" d="M7 5C7 3.34315 8.34315 2 10 2H19C20.6569 2 22 3.34315 22 5V14C22 15.6569 20.6569 17 19 17H17V19C17 20.6569 15.6569 22 14 22H5C3.34315 22 2 20.6569 2 19V10C2 8.34315 3.34315 7 5 7H7V5ZM9 7H14C15.6569 7 17 8.34315 17 10V15H19C19.5523 15 20 14.5523 20 14V5C20 4.44772 19.5523 4 19 4H10C9.44772 4 9 4.44772 9 5V7ZM5 9C4.44772 9 4 9.44772 4 10V19C4 19.5523 4.44772 20 5 20H14C14.5523 20 15 19.5523 15 19V10C15 9.44772 14.5523 9 14 9H5Z" fill="currentColor"></path></svg>Copiar</button></span><span class="" data-state="closed"><button class="flex items-center gap-1 px-4 py-1 select-none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="icon-xs"><path d="M2.5 5.5C4.3 5.2 5.2 4 5.5 2.5C5.8 4 6.7 5.2 8.5 5.5C6.7 5.8 5.8 7 5.5 8.5C5.2 7 4.3 5.8 2.5 5.5Z" fill="currentColor" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path><path d="M5.66282 16.5231L5.18413 19.3952C5.12203 19.7678 5.09098 19.9541 5.14876 20.0888C5.19933 20.2067 5.29328 20.3007 5.41118 20.3512C5.54589 20.409 5.73218 20.378 6.10476 20.3159L8.97693 19.8372C9.72813 19.712 10.1037 19.6494 10.4542 19.521C10.7652 19.407 11.0608 19.2549 11.3343 19.068C11.6425 18.8575 11.9118 18.5882 12.4503 18.0497L20 10.5C21.3807 9.11929 21.3807 6.88071 20 5.5C18.6193 4.11929 16.3807 4.11929 15 5.5L7.45026 13.0497C6.91175 13.5882 6.6425 13.8575 6.43197 14.1657C6.24513 14.4392 6.09299 14.7348 5.97903 15.0458C5.85062 15.3963 5.78802 15.7719 5.66282 16.5231Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M14.5 7L18.5 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>Editar</button></span></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="whitespace-pre! language-yaml"><span><span><span class="hljs-attr">effects:</span></span><span>
-  </span><span><span class="hljs-attr">slow_effect:</span></span><span>
-    </span><span><span class="hljs-attr">type:</span></span><span> </span><span><span class="hljs-string">POTION_EFFECT</span></span><span>
-    </span><span><span class="hljs-attr">value:</span></span><span> </span><span><span class="hljs-string">effect=SLOW;amplifier=2</span></span><span>
-    </span><span><span class="hljs-attr">duration:</span></span><span> </span><span><span class="hljs-number">60</span></span><span>
+</details>
 
-  </span><span><span class="hljs-attr">damage_effect:</span></span><span>
-    </span><span><span class="hljs-attr">type:</span></span><span> </span><span><span class="hljs-string">DAMAGE</span></span><span>
-    </span><span><span class="hljs-attr">value:</span></span><span> </span><span><span class="hljs-string">cause=MAGIC;amount=1.5</span></span><span>
-    </span><span><span class="hljs-attr">interval:</span></span><span> </span><span><span class="hljs-number">40</span></span><span>
-    </span><span><span class="hljs-attr">duration:</span></span><span> </span><span><span class="hljs-number">120</span></span><span>
+<details>
+<summary><h3 id="potion_effect">🏷️ ATTRIBUTE</h3></summary>
+<p><b>Descrição:</b> Altera algum atributo do jogador!</p>
+<p><b>Parametros:</b> <code>&lt;AttributeType&gt; &lt;number&gt; &lt;AttributeOperation&gt;</code><p>
+<h4>📚 Exemplo</h4>
+<pre><code>effects:
+    speed_debuff:
+      type: ATTRIBUTE
+      value: GENERIC_MOVEMENT_SPEED -0.5 MULTIPLY_SCALAR_1</code></pre>
+  </li>
+</ul>
+</details>
 
-  </span><span><span class="hljs-attr">particles:</span></span><span>
-    </span><span><span class="hljs-attr">type:</span></span><span> </span><span><span class="hljs-string">PARTICLE</span></span><span>
-    </span><span><span class="hljs-attr">value:</span></span><span> </span><span><span class="hljs-string">particle=SOUL_FIRE_FLAME;direction=UP;pivot=FEET</span></span><span>
-    </span><span><span class="hljs-attr">interval:</span></span><span> </span><span><span class="hljs-number">5</span></span><span>
-    </span><span><span class="hljs-attr">duration:</span></span><span> </span><span><span class="hljs-number">100</span></span><span>
-</span></span></code></div></div></pre>
-<hr data-start="3818" data-end="3821" class="">
-<p data-start="3823" data-end="3856" class=""></p><!--EndFragment-->
-</body>
-</html>
+<details>
+<summary><h3 id="potion_effect">🗡️ DAMAGE</h3></summary>
+<p><b>Descrição:</b> Da dano ao jogador a cada certo perio de tempo!</p>
+<p><b>Parametros:</b> <code>time=&lt;TICKS&gt;</code> ; <code>damage=&lt;double_value&gt;</code> ; <code>cause=&lt;DamageCause&gt;</code><p> 
+<h4>📚 Exemplo</h4>
+<pre><code>effects:
+    bleed_damage:
+      type: DAMAGE
+      value: "time=60; damage=1.0; cause=CUSTOM"</code></pre>
+  </li>
+</ul>
+</details>
+
+<details>
+<summary><h3 id="command">🧾 COMMAND</h3></summary>
+<p><b>Descrição:</b> Executa comandos a cada certo período de tempo. Comandos podem ser executados pelo console (<code>c:</code>) ou pelo próprio jogador (<code>p:</code>).</p>
+<p><b>Parâmetros:</b></p>
+<ul>
+  <li><code>time=&lt;TICKS&gt;</code>: Intervalo entre execuções.</li>
+  <li><code>chance=&lt;0-100&gt;</code>: Chance de execução por ciclo.</li>
+  <li><code>c:&lt;comando&gt;</code>: Executa o comando pelo console.</li>
+  <li><code>p:&lt;comando&gt;</code>: Executa o comando pelo jogador.</li>
+</ul>
+<h4>📚 Exemplo</h4>
+<pre><code>effects:
+    curse_commands:
+      type: COMMAND
+      value: "time=100; chance=50; c:effect give %player% minecraft:blindness 5; p:say estou amaldiçoado"</code></pre>
+</details>
+
+<details>
+<summary><h3 id="particle">✨ PARTICLE</h3></summary>
+<p><b>Descrição:</b> Gera partículas simples no jogador de forma contínua.</p>
+<p><b>Parâmetros:</b></p>
+<ul>
+  <li><code>particle=&lt;ParticleType&gt;</code>: Tipo da partícula (ex: FLAME, SMOKE, etc).</li>
+  <li><code>amount=&lt;int&gt;</code>: Quantidade de partículas.</li>
+  <li><code>x=&lt;double&gt;</code>, <code>y=&lt;double&gt;</code>, <code>z=&lt;double&gt;</code>: Offsets da posição.</li>
+  <li><code>life=&lt;ticks&gt;</code>: Tempo de vida da particula.</li>
+  <li><code>time=&lt;ticks&gt;</code>: Intervalo entre execuções.</li>
+  <li><code>pivot=&lt;FEET|BODY|HEAD&gt;</code>: Ponto de origem das partículas.</li>
+</ul>
+<h4>📚 Exemplo</h4>
+<pre><code>effects:
+    smoke_aura:
+      type: PARTICLE
+      value: "particle=SMOKE_NORMAL; amount=5; x=0.2; y=1; z=0.2; time=10; life=100; pivot=BODY"</code></pre>
+</details>
+
+<details>
+<summary><h3 id="colored_particle">🌈 COLORED_PARTICLE</h3></summary>
+<p><b>Descrição:</b> Gera partículas coloridas com uma cor RGB definida, ideal para efeitos visuais personalizados.</p>
+<p><b>Parâmetros:</b></p>
+<ul>
+  <li><code>particle=&lt;ParticleType&gt;</code>: Tipo da partícula (deve aceitar cor, como REDSTONE).</li>
+  <li><code>color=#RRGGBB</code>: Cor da partícula em hexadecimal (ex: <code>#ff0008</code>).</li>
+  <li><code>amount=&lt;int&gt;</code>, <code>x=&lt;double&gt;</code>, <code>y=&lt;double&gt;</code>, <code>z=&lt;double&gt;</code></li>
+  <li><code>life=&lt;ticks&gt;</code>, <code>time=&lt;ticks&gt;</code>, <code>pivot=&lt;FEET|BODY|HEAD&gt;</code></li>
+</ul>
+<h4>📚 Exemplo</h4>
+<pre><code>effects:
+    blood_aura:
+      type: COLORED_PARTICLE
+      value: "particle=REDSTONE; color=#ff0008; amount=10; x=0.2; y=1; z=0.2; time=10; life=100; pivot=HEAD"</code></pre>
+</details>
+
+<details>
+<summary><h3 id="block_break_particle">🧱 BLOCK_BREAK_PARTICLE</h3></summary>
+<p><b>Descrição:</b> Gera partículas de quebra de bloco ao redor do jogador com base em um tipo de material.</p>
+<p><b>Parâmetros:</b></p>
+<ul>
+  <li><code>particle=BLOCK</code>: Sempre use <code>BLOCK</code> ou equivalente suportado.</li>
+  <li><code>material=&lt;Material&gt;</code>: Material do bloco a ser simulado (ex: STONE, DIRT).</li>
+  <li><code>amount=&lt;int&gt;</code>, <code>x=&lt;double&gt;</code>, <code>y=&lt;double&gt;</code>, <code>z=&lt;double&gt;</code></li>
+  <li><code>life=&lt;ticks&gt;</code>, <code>time=&lt;ticks&gt;</code>, <code>pivot=&lt;FEET|BODY|HEAD&gt;</code></li>
+</ul>
+<h4>📚 Exemplo</h4>
+<pre><code>effects:
+    crumble_effect:
+      type: BLOCK_BREAK_PARTICLE
+      value: "particle=BLOCK; material=GRAVEL; amount=15; x=0.5; y=1; z=0.5; time=15; life=80; pivot=FEET"</code></pre>
+</details>
+
+<details>
+<summary><h3 id="item_break_particle">🎁 ITEM_BREAK_PARTICLE</h3></summary>
+<p><b>Descrição:</b> Gera partículas de quebra de item, simulando o estouro de um item específico ao redor do jogador.</p>
+<p><b>Parâmetros:</b></p>
+<ul>
+  <li><code>particle=ITEM</code>: Sempre use <code>ITEM</code> ou similar compatível.</li>
+  <li><code>material=&lt;Material&gt;</code>: Material do item a ser simulado (ex: APPLE, BONE).</li>
+  <li><code>amount=&lt;int&gt;</code>, <code>x=&lt;double&gt;</code>, <code>y=&lt;double&gt;</code>, <code>z=&lt;double&gt;</code></li>
+  <li><code>life=&lt;ticks&gt;</code>, <code>time=&lt;ticks&gt;</code>, <code>pivot=&lt;FEET|BODY|HEAD&gt;</code></li>
+</ul>
+<h4>📚 Exemplo</h4>
+<pre><code>effects:
+    bone_fragments:
+      type: ITEM_BREAK_PARTICLE
+      value: "particle=ITEM; material=BONE; amount=8; x=0.3; y=1; z=0.3; time=10; life=60; pivot=BODY"</code></pre>
+</details>
