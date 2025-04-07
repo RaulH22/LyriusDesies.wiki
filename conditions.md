@@ -1,5 +1,5 @@
 <!--StartFragment--><hr data-start="95" data-end="98" class="">
-<h2 id="condicoes">🧪 Condições</h2>
+<h1 id="condicoes">🧪 Condições</h1>
 <p>Condições são verificações usadas para definir gatilhos, imunidades e curas em doenças. Elas verificam o estado do jogador e retornam verdadeiro ou falso.</p>
 <p>Você pode combiná-las com sintaxe lógica poderosa.</p>
 
