@@ -1,65 +1,57 @@
-# =>>>>>>>>>>>>> EDITAR
-🔒 Imunidades & Curas
-O sistema permite definir quem é imune a uma doença e como ela pode ser curada, com base em condições personalizadas.
+<hr>
+<h1 id="cure">💊 Cura</h1>
+<p>O sistema de cura define como os jogadores podem se livrar de uma doença.</p>
+<p>Você pode permitir que jogadores se curem sozinhos ou curem outros jogadores, usando um item específico.</p>
+<p>As permissões para cura são configuráveis, assim como o item necessário.</p>
 
-🛡 Imunidades
-A seção immunity define grupos de condições que impedem o jogador de ser infectado ou de sofrer efeitos da doença.
+<p>Essa configuração deve ser feita dentro do arquivo da própria doença (ex: <code>diseases/flu.yml</code>).</p>
 
-yaml
-Copiar
-Editar
-immunity:
-  natural_immunity:
-    - hasitem=TOTEM_OF_UNDYING
-  fire_resistance:
-    - potion=FIRE_RESISTANCE
-🧠 Lógica
-Dentro de cada grupo (ex: natural_immunity), todas as condições devem ser verdadeiras (lógica AND).
+<hr>
+<h2 id="cure_config">⚙️ Estrutura da Configuração</h2>
 
-Basta que um grupo seja satisfeito para o jogador ser considerado imune (lógica OR entre grupos).
+<pre><code>cure:
+  enabled: &lt;true/false&gt;
+  use:
+    self:
+      enabled: &lt;true/false&gt;
+      permission: &lt;perm_cura_propria&gt;
+    other:
+      enabled: &lt;true/false&gt;
+      permission: &lt;perm_cura_outros&gt;
+  item:
+    material: &lt;ITEM&gt;
+    name: &lt;NOME_FORMATADO&gt;
+    lore:
+    - &lt;linha 1&gt;
+    - &lt;linha 2&gt;
+    custommodeldata: &lt;id_modelo&gt;</code></pre>
 
-💊 Cura
-A seção cure funciona exatamente como a de imunidade, mas representa condições para curar a doença automaticamente.
+<ul>
+  <li><code>enabled</code>: Habilita ou desabilita o sistema de cura para essa doença.</li>
+  <li><code>use.self</code>: Permite que o jogador se cure usando o item.</li>
+  <li><code>use.other</code>: Permite que o jogador cure outros ao clicar neles com o item.</li>
+  <li><code>permission</code>: Define a permissão necessária para executar a cura (auto ou em outros).</li>
+  <li><code>item</code>: Define o item necessário para realizar a cura.</li>
+</ul>
 
-yaml
-Copiar
-Editar
-cure:
-  drink_milk:
-    - hasitem=MILK_BUCKET
-  low_health:
-    - health<=4
-💡 Ao ser curado, o jogador é removido da doença, e seus efeitos cessam imediatamente.
+<p>⚠️ O item precisa ter o mesmo nome, lore e custom model data (se definido) para funcionar corretamente.</p>
 
-✅ Condições Suportadas
-As mesmas condições usadas em triggers, como:
+<hr>
+<h2 id="cure_example">📚 Exemplo</h2>
 
-hasitem
-
-health
-
-potion
-
-biome
-
-equipment
-
-fireticks
-
-damage (em triggers apenas)
-
-E outras...
-
-Veja 🧪 Condições para a lista completa e sintaxes detalhadas.
-
-🧪 Exemplo Completo
-yaml
-Copiar
-Editar
-immunity:
-  divine_protection:
-    - hasitem=%holy_amulet%
-
-cure:
-  milk_cure:
-    - hasitem=MILK_BUCKET
+<pre><code>cure:
+  enabled: true
+  use:
+    self:
+      enabled: true
+      permission: disease.cure.flu.self
+    other:
+      enabled: true
+      permission: disease.cure.flu.other
+  item:
+    material: HONEY_BOTTLE
+    name: "&amp;ePoção da Cura"
+    lore:
+    - "&amp7Linha 1"
+    - "&amp7Linha 2"
+    custommodeldata: 10</code></pre>
