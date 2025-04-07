@@ -56,7 +56,7 @@ Página | Descrição
 <h2 data-start="2091" data-end="2119" class="">💬 Suporte &amp; Contribuição</h2>
 <ul data-start="2121" data-end="2285">
 <li data-start="2121" data-end="2213" class="">
-<p data-start="2123" data-end="2213" class="">Reporte bugs ou peça features <a data-start="2153" data-end="2213" rel="noopener" target="_new" class="" href="https://github.com/seu-user/seu-repo/issues">na aba Issues</a></p>
+<p data-start="2123" data-end="2213" class="">Reporte bugs ou peça features <a data-start="2153" data-end="2213" rel="noopener" target="_new" class="" href="https://github.com/RaulH22/LyriusDesies/issues">na aba Issues</a></p>
 </li>
 <li data-start="2214" data-end="2285" class="">
 <p data-start="2216" data-end="2285" class="">Contribuições são bem-vindas! Veja como ajudar <a data-start="2263" data-end="2285" class="cursor-pointer" rel="noopener">aqui</a></p>
@@ -114,7 +114,7 @@ Página	Descrição
 🔧 Configuração Global	Arquivo config.yml e placeholders
 📚 Referência Técnica	Classes e utilitários disponíveis para desenvolvedores
 💬 Suporte & Contribuição
-Reporte bugs ou peça features [na aba Issues](https://github.com/seu-user/seu-repo/issues)
+Reporte bugs ou peça features [na aba Issues](https://github.com/RaulH22/LyriusDesies/issues)
 
 Contribuições são bem-vindas! Veja como ajudar aqui
 
