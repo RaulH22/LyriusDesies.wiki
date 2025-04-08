@@ -4,8 +4,10 @@
 <p>Você pode combiná-las com sintaxe lógica poderosa.</p>
 
 <!--StartFragment--><hr data-start="95" data-end="98" class="">
-<h2 id="sintaxe">📌 Sintaxe Geral</h2>
-<p>Padrão da condição:</p>
+<h2 id="sintaxe">🧠 Lógica</h2>
+<p>
+    As condições são agrupadas por nomes, onde cada grupo representa uma lógica <strong>AND</strong> entre os parâmetros internos. Os grupos são então avaliados com lógica <strong>OR</strong> entre si. Ou seja:
+  </p>
 <pre><code>condicao1:
     type: &lt;tipo da condicao&gt;
     value: &lt;parametros&gt;
@@ -13,55 +15,23 @@
 
 <p>Várias condições podem ser organizadas na estrutura <code>conditions</code> funcionando como (E) e (OU).</p>
 <pre><code>conditions:
-  grupo1:
+  grupo1: # Todas as condições aqui devem ser verdadeiras (AND)
     condicao1:
       type: DAMAGE
       value: cause=ENTITY_ATTACK; damage>=4
     condicao2:
       type: PERMISSION
       value: "!lyriusdisease.immune.low_fall"
-  grupo2:
+  grupo2: # Se qualquer grupo inteiro for verdadeiro, a condição geral é satisfeita (OR entre grupos)
     condicao1:
       type: DAMAGE
       value: cause=ENTITY_ATTACK; damage>=10
 </code></pre>
 
 <!--StartFragment--><hr data-start="95" data-end="98" class="">
-<h2 id="operadores">⁉️ Operadores</h2>
-
-<details open>
-<summary><strong>✅ Booleanos (true/false)</strong></summary>
-<ul>
-  <li>= → Verifica se o valor é igual ao outro. Ex: <code>true=true</code></li>
-  <li>!= → Verifica se o valor não é igual ao outro. Ex: <code>true!=false</code></li>
-</ul>
-</details>
-
-<details>
-<summary><strong>🧮 Numéricos</strong></summary>
-<ul>
-  <li>=, !=, &gt;, &gt;=, &lt;, &lt;= → Operadores padrão</li>
-  <li>?in(): → Verifica se está na lista. Ex: <code>Peste?in(Peste, Praga, Doenca)</code></li>
-  <li>?!in(): → Verifica se não está na lista. Ex: <code>Peste?!in(Peste, Praga, Doenca)</code></li>
-</ul>
-</details>
-
-<details>
-<summary><strong>📃 Strings</strong></summary>
-<ul>
-  <li>=, != → Comparação não sensitiva</li>
-  <li>==, !== → Comparação sensitiva</li>
-  <li>?startswith: → Começa com. Ex: <code>Peste?startswith:Pes</code></li>
-  <li>?endswith: → Termina com. Ex: <code>Peste?endswith:te</code></li>
-  <li>?in(), ?!in() → Mesma lógica dos numéricos</li>
-  <li>~ → Regex. Ex: <code>Peste123~Peste\d+</code></li>
-  <li>!~ → Regex negativa. Ex: <code>Peste123!~Peste\d+</code></li>
-</ul>
-</details>
-
-<!--StartFragment--><hr data-start="95" data-end="98" class="">
 <h2 id="tipos-condicao">🎯 Tipos de Condição</h2>
 <p><strong>Parâmetros múltiplos são separados por ponto e vírgula (<code>;</code>).</strong></p>
+<p><strong>Os parametros usam <a href="https://github.com/RaulH22/LyriusDesies/wiki/operators">operadores</a> customizados dependendo do que estiver verificando. Cheque a pagina especifica para mais.</strong></p>
 
 <details open>
 <summary><h3 id="permission">🪪 PERMISSION</h3=3></summary>
