@@ -21,5 +21,5 @@
 
 ## ⚙️ Recursos
 - [🧩 Lista de Conditions](https://github.com/RaulH22/LyriusDesies/wiki/conditions)
-
+- [⁉️ Lista de Operadores](https://github.com/RaulH22/LyriusDesies/wiki/operators)
 ---
