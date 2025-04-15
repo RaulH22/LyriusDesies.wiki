@@ -90,19 +90,45 @@
   </ul>
 
   <h4>📚 Exemplo completo</h4>
-  <pre><code>damage_condition:
+  <pre><code>player_cond:
   type: PLAYER
   value: "fireticks>20;freezeticks>=10;height>=70;atwater=true;world=world;biome=in(SNOWY_PLAINS,TAIGA);weather=rain;haspotioneffect~.*speed.*;arrowsinbody>=3;equipment=DIAMOND_CHESTPLATE;food<=6;level>=30;sleepticks>60;scoreboard=kills:>=10;light<5;hasitem=DIAMOND{display:{Name:'\"§bEspada Suprema\"'}};hasitemcategory=swords"</code></pre>
 </details>
 
 <details>
   <summary><h3 id="disease">🦠 DISEASE</h3></summary>
-  <p>⚠️ Essa condição só deve ser usada no TRIGGER de tipo TIME_TICK</p>
-  <p><b>Descrição:</b> Verifica os parâmetros continuamente por um número de segundos definido no início.</p>
-  <p><b>Parâmetros:</b> Iguais ao tipo PLAYER, mas começam com o tempo de checagem em segundos.</p>
-  <pre><code>time_condition:
-  type: TIME
-  value: "10;atWater=true;biome=SNOWY_PLAINS"</code></pre>
+  <p><b>Descrição:</b> Verifica se o jogador uma doença com <b>parâmetros</b> especificados no momento. Parametros:</p>
+
+  <h4>🔤 Parâmetros String</h4>
+  <ul>
+    <li><b>disease</b>: Id da doença.<br><code>value: disease=pneumonia</code></li>
+    <li><b>group</b>: Grupo da doença.<br><code>value: group=lung</code></li>
+  </ul>
+
+  <h4>📏 Parâmetros Numéricos</h4>
+  <ul>
+    <li><b>time</b>: Tempo em que o jogador esta com a doença, aceita-se sulfixos de tempo como <code>s</code>, para segundos,<code>m</code>, para minutos, <code>h</code>, para horas e <code>d</code>, para dias.<br><code>value: time>20s</code></li>
+  </ul>
+
+  <h4>📚 Exemplo completo</h4>
+  <pre><code>disease_condition:
+  type: DISEASE
+  value: "disease=pneumonia; group=lung; time>20s"</code></pre>
+</details>
+
+<details>
+  <summary><h3 id="placeholder">🏷️ PLACEHOLDER</h3></summary>
+  <p><b>Descrição:</b> Compara placeholders do PlaceholderAPI no momento especifico.</p>
+  <p><strong>Os parâmetros usam <a href="https://github.com/RaulH22/LyriusDesies/wiki/operators">operadores</a> customizados dependendo do que estiver verificando. Cheque a página específica para mais.</strong></p>
+
+  <h4>📚 Exemplos</h4>
+  <pre><code>placeholder_cond:
+  type: PLACEHOLDER
+  value: "%player_name%==RaulH22"</code></pre>
+
+  <pre><code>placeholder_cond:
+    type: PLACEHOLDER
+    value: "%player_food_level%<10"</code></pre>
 </details>
 
 <details>
@@ -113,4 +139,30 @@
   <pre><code>time_condition:
   type: TIME
   value: "10;atWater=true;biome=SNOWY_PLAINS"</code></pre>
+</details>
+
+
+<details>
+  <summary><h3 id="damage">🗡️ DAMAGE</h3></summary>
+  <p>⚠️ Essa condição só deve ser usada no TRIGGER de tipo ENTITY_DAMAGE</p>
+  <p><b>Descrição:</b> Verifica se o jogador possui os <b>parâmetros</b> especificados no momento do contagio.</p>
+
+  <h4>🔤 Parâmetros String</h4>
+  <ul>
+    <li><b>cause</b>: <a href="https://hub.spigotmc.org/javadocs/spigot/org/bukkit/event/entity/EntityDamageEvent.DamageCause.html">Causa</a> do dano.<br><code>value: cause=ENTITY_ATTACK</code></li>
+    <li><b>damager</b>: Aqui pode ser <code>ENTITY</code> ou <code>BLOCK</code>. <br><code>value: damager=ENTITY</code></li>
+    <li><b>type</b>: Tipo da <a href="https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/entity/EntityType.html">entidade</a> ou <a href="https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Material.html">bloco</a>, fonte do dano. <br><code>value: type=ZOMBIE</code></li>
+    <li><b>name</b>: Nome da entitdade, fonte do dano. <br><code>value: name=Morte</code></li>
+  </ul>
+
+  <h4>📏 Parâmetros Numéricos</h4>
+  <ul>
+    <li><b>damage</b>: Dano recebido. <br><code>value: damage>10</code></li>
+    <li><b>final_damage</b>: Dano recebido calculado. <br><code>value: final_damage>=10</code></li>
+  </ul>
+
+  <h4>📚 Exemplo completo</h4>
+  <pre><code>disease_condition:
+  type: DISEASE
+  value: "disease=pneumonia; group=lung; time>20s"</code></pre>
 </details>
