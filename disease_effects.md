@@ -33,6 +33,30 @@
 </details>
 
 <details>
+<summary><h3 id="potion_effect">🔊 SOUND</h3></summary>
+<p><b>Descrição:</b> Faz tocar algum <a href="https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Sound.html">som</a> especifico no local do jogador!</p>
+<p><b>Parametros:</b> <code>&lt;SOM&gt; &lt;VOLUME&gt;</code><p>
+<h4>📚 Exemplo</h4>
+<pre><code>effects:
+    copper_sound:
+      type: SOUND
+      chance: 100 
+      time: 1 
+      value: "BLOCK_COPPER_STEP 0.5"
+      conditions:
+        group1:
+          condition:
+            type: PLAYER
+            value: "atwater=true"
+        group2:
+          condition:
+            type: PLAYER
+            value: "ismoving=true"
+  </li>
+</ul>
+</details>
+
+<details>
 <summary><h3 id="attribute">🏷️ ATTRIBUTE</h3></summary>
 <p><b>Descrição:</b> Altera algum atributo do jogador!</p>
 <p><b>Parametros:</b> <code>&lt;AttributeType&gt; &lt;number&gt; &lt;AttributeOperation&gt;</code><p>
