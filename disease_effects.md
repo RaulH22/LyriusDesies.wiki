@@ -11,6 +11,9 @@
     &lt;ID_DO_EFEITO&gt;:
       type: &lt;EFFECT_TYPE&gt;
       value: &lt;PARAMETROS&gt;
+      chance: &lt;0-100&gt;
+      time: &lt;SEGUNDOS&gt;
+      conditions: &lt;GRUPOS DE CONDICOES&gt;
 </code></pre>
 
 <!--StartFragment--><hr data-start="95" data-end="98" class="">
@@ -18,19 +21,19 @@
 
 <details>
 <summary><h3 id="potion_effect">🧪 POTION_EFFECT</h3></summary>
-<p><b>Descrição:</b> Da effeito de poção ao jogador por 5 segundos sempre que ele tiver com a doença!</p>
-<p><b>Parametros:</b> <code>&lt;PotionEffect&gt; &lt;LEVEL&gt; &lt;boolean_particles&gt; &lt;boolean_icon&gt;</code><p>
+<p><b>Descrição:</b> Da effeito de poção ao jogador para um jogador sempre que ele tiver com a doença!</p>
+<p><b>Parametros:</b> <code>&lt;PotionEffect&gt; &lt;TEMPO&gt; &lt;LEVEL&gt; &lt;boolean_particles&gt; &lt;boolean_icon&gt;</code><p>
 <h4>📚 Exemplo</h4>
 <pre><code>effects:
     lentidao:
       type: POTION_EFFECT
-      value: SLOW 1 true true</code></pre>
+      value: SLOW 120 1 true true</code></pre>
   </li>
 </ul>
 </details>
 
 <details>
-<summary><h3 id="potion_effect">🏷️ ATTRIBUTE</h3></summary>
+<summary><h3 id="attribute">🏷️ ATTRIBUTE</h3></summary>
 <p><b>Descrição:</b> Altera algum atributo do jogador!</p>
 <p><b>Parametros:</b> <code>&lt;AttributeType&gt; &lt;number&gt; &lt;AttributeOperation&gt;</code><p>
 <h4>📚 Exemplo</h4>
@@ -43,14 +46,15 @@
 </details>
 
 <details>
-<summary><h3 id="potion_effect">🗡️ DAMAGE</h3></summary>
+<summary><h3 id="damage">🗡️ DAMAGE</h3></summary>
 <p><b>Descrição:</b> Da dano ao jogador a cada certo perio de tempo!</p>
 <p><b>Parametros:</b> <code>time=&lt;TICKS&gt;</code> ; <code>damage=&lt;double_value&gt;</code> ; <code>cause=&lt;DamageCause&gt;</code><p> 
 <h4>📚 Exemplo</h4>
 <pre><code>effects:
     bleed_damage:
       type: DAMAGE
-      value: "time=60; damage=1.0; cause=CUSTOM"</code></pre>
+      time: 3
+      value: "damage=1.0; cause=CUSTOM"</code></pre>
   </li>
 </ul>
 </details>
@@ -69,7 +73,8 @@
 <pre><code>effects:
     curse_commands:
       type: COMMAND
-      value: "time=100; chance=50; c:effect give %player% minecraft:blindness 5; p:say estou amaldiçoado"</code></pre>
+      time: 5
+      value: "c:effect give %player% minecraft:blindness 5; p:say estou amaldiçoado"</code></pre>
 </details>
 
 <details>
@@ -105,6 +110,7 @@
 <pre><code>effects:
     blood_aura:
       type: COLORED_PARTICLE
+      time: 1
       value: "particle=REDSTONE; color=#ff0008; amount=10; x=0.2; y=1; z=0.2; time=10; life=100; pivot=HEAD"</code></pre>
 </details>
 
@@ -122,6 +128,7 @@
 <pre><code>effects:
     crumble_effect:
       type: BLOCK_BREAK_PARTICLE
+      time: 1
       value: "particle=BLOCK; material=GRAVEL; amount=15; x=0.5; y=1; z=0.5; time=15; life=80; pivot=FEET"</code></pre>
 </details>
 
@@ -139,5 +146,6 @@
 <pre><code>effects:
     bone_fragments:
       type: ITEM_BREAK_PARTICLE
+      time: 1
       value: "particle=ITEM; material=BONE; amount=8; x=0.3; y=1; z=0.3; time=10; life=60; pivot=BODY"</code></pre>
 </details>
